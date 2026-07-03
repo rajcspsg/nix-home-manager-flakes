@@ -1,0 +1,26 @@
+restarting the following user units: nixos-activation.service
+restarting sysinit-reactivation.target
+the following new units were started: NetworkManager-dispatcher.service
+warning: the following units failed: home-manager-rajkumar.service
+× home-manager-rajkumar.service - Home Manager environment for rajkumar
+     Loaded: loaded (/etc/systemd/system/home-manager-rajkumar.service; enabled; preset: ignored)
+     Active: failed (Result: exit-code) since Thu 2026-07-02 17:54:22 PDT; 347ms ago
+ Invocation: 5b677fb9b0e2445a8eff2a3b2aa8271c
+    Process: 29670 ExecStart=/nix/store/s4ia7a8sjm9b8jrbci840jyjimr41f45-hm-setup-env /nix/store/6qsqh9496d92gdqaxid7i0464q6gldh0-home-manager-generation (code=exited, status=1/FAILURE)
+   Main PID: 29670 (code=exited, status=1/FAILURE)
+         IP: 0B in, 0B out
+         IO: 6M read, 0B written
+   Mem peak: 15.9M
+        CPU: 421ms
+
+Jul 02 17:54:22 nixos hm-activate-rajkumar[29737]:     config.save()
+Jul 02 17:54:22 nixos hm-activate-rajkumar[29737]:     ~~~~~~~~~~~^^
+Jul 02 17:54:22 nixos hm-activate-rajkumar[29737]:   File "/nix/store/wf122xwsbxqdzxjazkfddhir8vdrwf2v-write_config.py", line 283, in save
+Jul 02 17:54:22 nixos hm-activate-rajkumar[29737]:     with open(self.filepath, "w", encoding="utf-8") as f:
+Jul 02 17:54:22 nixos hm-activate-rajkumar[29737]:          ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Jul 02 17:54:22 nixos hm-activate-rajkumar[29737]: OSError: [Errno 30] Read-only file system: '/home/rajkumar/.config/kdeglobals'
+Jul 02 17:54:22 nixos systemd[1]: home-manager-rajkumar.service: Main process exited, code=exited, status=1/FAILURE
+Jul 02 17:54:22 nixos systemd[1]: home-manager-rajkumar.service: Failed with result 'exit-code'.
+Jul 02 17:54:22 nixos systemd[1]: Failed to start Home Manager environment for rajkumar.
+Jul 02 17:54:22 nixos systemd[1]: home-manager-rajkumar.service: Consumed 421ms CPU time over 622ms wall clock time, 15.9M memory peak, 6M read from disk.
+Command 'systemd-run -E LOCALE_ARCHIVE -E NIXOS_INSTALL_BOOTLOADER -E NIXOS_NO_CHECK --collect --no-ask-password --pipe --quiet --service-type=exec --unit=nixos-rebuild-switch-to-configuration /nix/store/c3dx9bz5q6y95y5qyqmqag2mz5aj7pyf-nixos-system-nixos-26.11.20260629.b5aa0fb/bin/switch-to-configuration switch' returned non-zero exit status 4.

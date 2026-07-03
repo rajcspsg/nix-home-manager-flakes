@@ -1,0 +1,25 @@
+restarting sysinit-reactivation.target
+the following new units were started: fwupd.service, network-online.target, NetworkManager-dispatcher.service, NetworkManager-wait-online.service, sysinit-reactivation.target, systemd-tmpfiles-resetup.service
+warning: the following units failed: home-manager-rajkumar.service
+× home-manager-rajkumar.service - Home Manager environment for rajkumar
+     Loaded: loaded (/etc/systemd/system/home-manager-rajkumar.service; enabled; preset: ignored)
+     Active: failed (Result: exit-code) since Thu 2026-07-02 18:25:47 PDT; 270ms ago
+ Invocation: 146714dacfce42f7b79fb47228a9a6a5
+    Process: 5791 ExecStart=/nix/store/s4ia7a8sjm9b8jrbci840jyjimr41f45-hm-setup-env /nix/store/6qsqh9496d92gdqaxid7i0464q6gldh0-home-manager-generation (code=exited, status=1/FAILURE)
+   Main PID: 5791 (code=exited, status=1/FAILURE)
+         IP: 0B in, 0B out
+         IO: 0B read, 0B written
+   Mem peak: 7.3M
+        CPU: 211ms
+
+Jul 02 18:25:47 nixos hm-activate-rajkumar[5910]: - In standalone mode, use 'home-manager switch -b backup' to back up files automatically.
+Jul 02 18:25:47 nixos hm-activate-rajkumar[5910]: - When used as a NixOS or nix-darwin module, set either
+Jul 02 18:25:47 nixos hm-activate-rajkumar[5910]:   - 'home-manager.backupFileExtension', or
+Jul 02 18:25:47 nixos hm-activate-rajkumar[5910]:   - 'home-manager.backupCommand',
+Jul 02 18:25:47 nixos hm-activate-rajkumar[5910]:   to move the file to a new location in the same directory, or run a custom command.
+Jul 02 18:25:47 nixos hm-activate-rajkumar[5910]: - Set 'force = true' on the related file options to forcefully overwrite the files below. eg. 'xdg.configFile."mimeapps.list".force = true'
+Jul 02 18:25:47 nixos hm-activate-rajkumar[5910]: Existing file '/home/rajkumar/.gtkrc-2.0' would be clobbered
+Jul 02 18:25:47 nixos systemd[1]: home-manager-rajkumar.service: Main process exited, code=exited, status=1/FAILURE
+Jul 02 18:25:47 nixos systemd[1]: home-manager-rajkumar.service: Failed with result 'exit-code'.
+Jul 02 18:25:47 nixos systemd[1]: Failed to start Home Manager environment for rajkumar.
+Command 'systemd-run -E LOCALE_ARCHIVE -E NIXOS_INSTALL_BOOTLOADER -E NIXOS_NO_CHECK --collect --no-ask-password --pipe --quiet --service-type=exec --unit=nixos-rebuild-switch-to-configuration /nix/store/c3dx9bz5q6y95y5qyqmqag2mz5aj7pyf-nixos-system-nixos-26.11.20260629.b5aa0fb/bin/switch-to-configuration switch' returned non-zero exit status 4.
