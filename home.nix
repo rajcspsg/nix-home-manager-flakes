@@ -6,8 +6,8 @@
 }:
 
 {
-  home.username = "rajkumar";
-  home.homeDirectory = "/home/rajkumar";
+  home.username = "raj";
+  home.homeDirectory = "/home/raj";
   home.stateVersion = "26.11";
 
   home.sessionVariables = {
@@ -24,6 +24,5 @@
   imports = [
     ./modules/git
     ./modules/neovim
-    ./modules/plasma
   ];
 }

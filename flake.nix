@@ -47,7 +47,7 @@
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
             home-manager.extraSpecialArgs = { inherit inputs; };
-            home-manager.users.rajkumar = import ./home.nix;
+            home-manager.users.raj = import ./home.nix;
           }
         ];
       };
