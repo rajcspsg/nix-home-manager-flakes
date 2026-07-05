@@ -2,13 +2,18 @@
 # your system.  Help is available in the configuration.nix(5) man page
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 
-{ config, pkgs, inputs, ... }:
+{
+  config,
+  pkgs,
+  inputs,
+  ...
+}:
 
 {
-  imports =
-    [ # Include the results of the hardware scan.
-      /etc/nixos/hardware-configuration.nix
-    ];
+  imports = [
+    # Include the results of the hardware scan.
+    /etc/nixos/hardware-configuration.nix
+  ];
 
   # Bootloader.
   boot.loader.grub.enable = true;
@@ -25,9 +30,11 @@
 
   boot.initrd.luks.devices = { };
 
-
   networking.hostName = "nixos"; # Define your hostname.
-  nix.settings.experimental-features = ["nix-command" "flakes"];
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 
   # Configure network proxy if necessary
@@ -107,10 +114,13 @@
     isNormalUser = true;
     shell = pkgs.zsh;
     description = "rajkumar";
-    extraGroups = [ "networkmanager" "wheel" ];
+    extraGroups = [
+      "networkmanager"
+      "wheel"
+    ];
     packages = with pkgs; [
       kdePackages.kate
-          #  thunderbird
+      #  thunderbird
     ];
   };
 
@@ -118,13 +128,13 @@
   programs.firefox.enable = true;
 
   programs.neovim.enable = true;
-  
-  programs.zsh  = { 
-    enable = true; 
-    interactiveShellInit = ''
-    autoload -U colors && colors
 
-    PS1='\[\033[0;35m\]\u@\[\033[0;35m\]\h:\[\033[0;33m\] \W\[\033[00m\]$'
+  programs.zsh = {
+    enable = true;
+    interactiveShellInit = ''
+      autoload -U colors && colors
+
+      PS1='\[\033[0;35m\]\u@\[\033[0;35m\]\h:\[\033[0;33m\] \W\[\033[00m\]$'
     '';
 
     ohMyZsh = {
@@ -151,58 +161,64 @@
   # List packages installed in system profile. To search, run:
   # $ nix search wget
 
-   nixpkgs.config.permittedInsecurePackages = [
+  nixpkgs.config.permittedInsecurePackages = [
     "olm-3.2.16"
-   ];
-  environment.systemPackages = with pkgs; [
-  #  vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
-    wget
-    wezterm
-    starship
-    curl
-    git
-    warp-terminal
-    rio
-    neovim
-    vim
-    google-chrome
-    brave
-    ghostty
-    zsh
-    plymouth
-    albert
-    tealdeer
-    xclip
-    bat
-    openssh
-    zed-editor
-    vscode
-    discord
-    slack
-    direnv
-    element-desktop
-    nheko
-    #qt.kvantum
-    libsForQt5.qtstyleplugin-kvantum
+  ];
+  environment.systemPackages =
+    with pkgs;
+    [
+      #  vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
+      wget
+      wezterm
+      starship
+      curl
+      git
+      warp-terminal
+      rio
+      neovim
+      vim
+      google-chrome
+      brave
+      ghostty
+      zsh
+      plymouth
+      albert
+      tealdeer
+      xclip
+      bat
+      openssh
+      zed-editor
+      vscode
+      discord
+      slack
+      direnv
+      element-desktop
+      nheko
+      #qt.kvantum
+      libsForQt5.qtstyleplugin-kvantum
 
-    inputs.darkly.packages.${pkgs.system}.darkly-qt5
-    inputs.darkly.packages.${pkgs.system}.darkly-qt6
+      inputs.darkly.packages.${pkgs.system}.darkly-qt5
+      inputs.darkly.packages.${pkgs.system}.darkly-qt6
 
-    kdePackages.plasma-workspace
-    kdePackages.plasma-desktop
-    kdePackages.dolphin
-    kdePackages.qtstyleplugin-kvantum
-    kdePackages.konsole
+      kdePackages.plasma-workspace
+      kdePackages.plasma-desktop
+      kdePackages.dolphin
+      kdePackages.qtstyleplugin-kvantum
+      kdePackages.konsole
 
-    noto-fonts
-    inter
-    bibata-cursors
-  ] ++ [ pkgs.libsForQt5.qt5ct pkgs.kdePackages.qt6ct ];
+      noto-fonts
+      inter
+      bibata-cursors
+    ]
+    ++ [
+      pkgs.libsForQt5.qt5ct
+      pkgs.kdePackages.qt6ct
+    ];
 
-   # Set the default Qt platform theme to qt5ct/qt6ct
+  # Set the default Qt platform theme to qt5ct/qt6ct
   # This ensures Qt apps look for the theme configured in qt5ct/qt6ct
   qt.platformTheme = "qt5ct";
-  
+
   # Optional: If you want to force the style globally via environment variable
   environment.sessionVariables = {
     QT_STYLE_OVERRIDE = "Kvantum";
@@ -249,10 +265,9 @@
     options = "--delete-older-than 20d";
   };
 
-
   nix.optimise = {
     automatic = true;
-    dates = ["weekly"];
+    dates = [ "weekly" ];
   };
 
   hardware.cpu.intel.updateMicrocode = true;

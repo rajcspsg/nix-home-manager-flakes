@@ -10,7 +10,7 @@ pkgs:
       owner = "vinceliuice";
       repo = "MacTahoe-gtk-theme";
       rev = "master";
-      hash = "sha256-/XTUUq5Uyuxgr0cZTmkUmj2/NrM1GEZ7pgrnlqKI6K0=";
+      hash = "sha256-XzvLVclV0My+2dq2+7CYBn9GsJy3BZzOBiqhjjiGv0M=";
     };
 
     dontBuild = true;
@@ -29,7 +29,7 @@ pkgs:
       owner = "vinceliuice";
       repo = "MacTahoe-icon-theme";
       rev = "main";
-      sha256 = "sha256-YCtpagkXhRwD9NJRvgskq7yf4qr4XqUxQYUfyKD7mUs=";
+      sha256 = "sha256-CXZn4r1B+eB2Uv00vutFGQjOKJIia/I5RkPOBAAJKYA=";
     };
 
     installPhase = ''
@@ -46,7 +46,7 @@ pkgs:
       owner = "vinceliuice";
       repo = "MacTahoe-icon-theme";
       rev = "main";
-      sha256 = "sha256-YCtpagkXhRwD9NJRvgskq7yf4qr4XqUxQYUfyKD7mUs=";
+      sha256 = "sha256-CXZn4r1B+eB2Uv00vutFGQjOKJIia/I5RkPOBAAJKYA=";
     };
 
     installPhase = ''
