@@ -2,12 +2,7 @@
 # your system.  Help is available in the configuration.nix(5) man page
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 
-{
-  config,
-  pkgs,
-  inputs,
-  ...
-}:
+{ config, pkgs, ... }:
 
 {
   imports = [
@@ -68,7 +63,6 @@
   # You can disable this if you're only using the Wayland session.
   services.fwupd.enable = true;
   services.fstrim.enable = true;
-  services.xserver.enable = true;
 
   # Enable the KDE Plasma Desktop Environment.
   services.displayManager.sddm.enable = true;
@@ -76,11 +70,13 @@
   services.desktopManager.plasma6.enable = true;
 
   # Configure keymap in X11
-  services.xserver.xkb = {
-    layout = "us";
-    variant = "";
+  services.xserver = {
+    enable = true;
+    xkb = {
+      layout = "us";
+      variant = "";
+    };
   };
-
   # Enable CUPS to print documents.
   services.printing.enable = true;
 
@@ -108,12 +104,12 @@
     nerd-fonts.droid-sans-mono
     nerd-fonts.monofur
   ];
+
   users.defaultUserShell = pkgs.zsh;
   # Define a user account. Don't forget to set a password with ‘passwd’.
-  users.users."rajkumar" = {
+  users.users."raj" = {
     isNormalUser = true;
-    shell = pkgs.zsh;
-    description = "rajkumar";
+    description = "raj";
     extraGroups = [
       "networkmanager"
       "wheel"
@@ -153,17 +149,14 @@
   programs.vscode.enable = true;
   programs.xwayland.enable = true;
 
-  #programs.rio.enable = true;
-
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
-
-  # List packages installed in system profile. To search, run:
-  # $ nix search wget
 
   nixpkgs.config.permittedInsecurePackages = [
     "olm-3.2.16"
   ];
+  # List packages installed in system profile. To search, run:
+  # $ nix search wget
   environment.systemPackages =
     with pkgs;
     [
@@ -197,8 +190,8 @@
       #qt.kvantum
       libsForQt5.qtstyleplugin-kvantum
 
-      inputs.darkly.packages.${pkgs.system}.darkly-qt5
-      inputs.darkly.packages.${pkgs.system}.darkly-qt6
+      # inputs.darkly.packages.${pkgs.system}.darkly-qt5
+      # inputs.darkly.packages.${pkgs.system}.darkly-qt6
 
       kdePackages.plasma-workspace
       kdePackages.plasma-desktop
@@ -275,5 +268,4 @@
     enable = true;
     powerOnBoot = true;
   };
-
 }
