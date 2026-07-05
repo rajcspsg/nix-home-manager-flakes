@@ -5,15 +5,16 @@
 { config, pkgs, ... }:
 
 {
-  imports = [
-    # Include the results of the hardware scan.
-    /etc/nixos/hardware-configuration.nix
-  ];
+  imports =
+    [ # Include the results of the hardware scan.
+      ./hardware-configuration.nix
+    ];
 
   # Bootloader.
   boot.loader.grub.enable = true;
   boot.loader.grub.device = "/dev/sda";
   boot.loader.grub.useOSProber = true;
+
   # Use provided UUIDs instead of blkid probing (required for btrfs subvolumes)
   boot.loader.grub.fsIdentifier = "provided";
   # boot.loader.systemd-boot.configurationLimit = 10;
@@ -26,10 +27,7 @@
   boot.initrd.luks.devices = { };
 
   networking.hostName = "nixos"; # Define your hostname.
-  nix.settings.experimental-features = [
-    "nix-command"
-    "flakes"
-  ];
+  nix.settings.experimental-features = ["nix-command" "flakes"];
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 
   # Configure network proxy if necessary
@@ -38,7 +36,6 @@
 
   # Enable networking
   networking.networkmanager.enable = true;
-
   virtualisation.virtualbox.guest.enable = false;
 
   # Set your time zone.
@@ -63,6 +60,7 @@
   # You can disable this if you're only using the Wayland session.
   services.fwupd.enable = true;
   services.fstrim.enable = true;
+  services.xserver.enable = true;
 
   # Enable the KDE Plasma Desktop Environment.
   services.displayManager.sddm.enable = true;
@@ -70,13 +68,11 @@
   services.desktopManager.plasma6.enable = true;
 
   # Configure keymap in X11
-  services.xserver = {
-    enable = true;
-    xkb = {
-      layout = "us";
-      variant = "";
-    };
+  services.xserver.xkb = {
+    layout = "us";
+    variant = "";
   };
+
   # Enable CUPS to print documents.
   services.printing.enable = true;
 
@@ -110,13 +106,10 @@
   users.users."raj" = {
     isNormalUser = true;
     description = "raj";
-    extraGroups = [
-      "networkmanager"
-      "wheel"
-    ];
+    extraGroups = [ "networkmanager" "wheel" ];
     packages = with pkgs; [
       kdePackages.kate
-      #  thunderbird
+    #  thunderbird
     ];
   };
 
@@ -125,12 +118,12 @@
 
   programs.neovim.enable = true;
 
-  programs.zsh = {
+  programs.zsh  = {
     enable = true;
     interactiveShellInit = ''
-      autoload -U colors && colors
+    autoload -U colors && colors
 
-      PS1='\[\033[0;35m\]\u@\[\033[0;35m\]\h:\[\033[0;33m\] \W\[\033[00m\]$'
+    PS1='\[\033[0;35m\]\u@\[\033[0;35m\]\h:\[\033[0;33m\] \W\[\033[00m\]$'
     '';
 
     ohMyZsh = {
@@ -154,59 +147,54 @@
 
   nixpkgs.config.permittedInsecurePackages = [
     "olm-3.2.16"
-  ];
+   ];
   # List packages installed in system profile. To search, run:
   # $ nix search wget
-  environment.systemPackages =
-    with pkgs;
-    [
-      #  vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
-      wget
-      wezterm
-      starship
-      curl
-      git
-      warp-terminal
-      rio
-      neovim
-      vim
-      google-chrome
-      brave
-      ghostty
-      zsh
-      plymouth
-      albert
-      tealdeer
-      xclip
-      bat
-      openssh
-      zed-editor
-      vscode
-      discord
-      slack
-      direnv
-      element-desktop
-      nheko
-      #qt.kvantum
-      libsForQt5.qtstyleplugin-kvantum
+  environment.systemPackages = with pkgs; [
+  #  vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
+    wget
+    wezterm
+    starship
+    curl
+    git
+    warp-terminal
+    rio
+    neovim
+    vim
+    google-chrome
+    brave
+    ghostty
+    zsh
+    plymouth
+    albert
+    tealdeer
+    xclip
+    bat
+    openssh
+    zed-editor
+    vscode
+    discord
+    slack
+    direnv
+    element-desktop
+    nheko
+    #qt.kvantum
+    libsForQt5.qtstyleplugin-kvantum
 
-      # inputs.darkly.packages.${pkgs.system}.darkly-qt5
-      # inputs.darkly.packages.${pkgs.system}.darkly-qt6
+    # inputs.darkly.packages.${pkgs.system}.darkly-qt5
+    # inputs.darkly.packages.${pkgs.system}.darkly-qt6
 
-      kdePackages.plasma-workspace
-      kdePackages.plasma-desktop
-      kdePackages.dolphin
-      kdePackages.qtstyleplugin-kvantum
-      kdePackages.konsole
+    kdePackages.plasma-workspace
+    kdePackages.plasma-desktop
+    kdePackages.dolphin
+    kdePackages.qtstyleplugin-kvantum
+    kdePackages.konsole
 
-      noto-fonts
-      inter
-      bibata-cursors
-    ]
-    ++ [
-      pkgs.libsForQt5.qt5ct
-      pkgs.kdePackages.qt6ct
-    ];
+    noto-fonts
+    inter
+    bibata-cursors
+    tela-circle-icon-theme
+  ] ++ [ pkgs.libsForQt5.qt5ct pkgs.kdePackages.qt6ct ];
 
   # Set the default Qt platform theme to qt5ct/qt6ct
   # This ensures Qt apps look for the theme configured in qt5ct/qt6ct
@@ -214,10 +202,11 @@
 
   # Optional: If you want to force the style globally via environment variable
   environment.sessionVariables = {
-    QT_STYLE_OVERRIDE = "Kvantum";
+    # QT_STYLE_OVERRIDE = "Kvantum";
     QT_QPA_PLATFORMTHEME = "qt5ct";
     ZED_ALLOW_EMULATED_GPU = "1";
   };
+
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
   # programs.mtr.enable = true;
@@ -245,6 +234,7 @@
   # Before changing this value read the documentation for this option
   # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
   system.stateVersion = "26.11"; # Did you read the comment?
+
   system.autoUpgrade = {
     enable = true;
     allowReboot = false;
@@ -268,4 +258,5 @@
     enable = true;
     powerOnBoot = true;
   };
+
 }
