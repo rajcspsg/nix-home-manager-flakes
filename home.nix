@@ -24,5 +24,6 @@
   imports = [
     ./modules/git
     ./modules/neovim
+    ./modules/plasma
   ];
 }
