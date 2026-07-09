@@ -2,6 +2,7 @@
   config,
   pkgs,
   inputs,
+  lib,
   ...
 }:
 
@@ -18,12 +19,11 @@ in
   ];
 
   home.packages = with pkgs; [
+    crystal-dock
     sassc
     macTahoeTheme
     mactahoe-icons
     mactahoe-cursors
-    tela-circle-icon-theme
-    orchis-theme
   ];
 
   programs.plasma = {
@@ -34,16 +34,58 @@ in
         blur.enable = true;
       };
     };
+    panels = [
+      # ===== Top macOS-style menu bar =====
+      {
+        location = "top";
+        height = 28;
+
+        widgets = [
+          # ===== LEFT =====
+          "org.kde.plasma.kickoff"
+          "org.kde.plasma.appmenu"
+
+          # ===== PUSH EVERYTHING AFTER THIS TO RIGHT =====
+          "org.kde.plasma.panelspacer"
+
+          # ===== RIGHT =====
+          "org.kde.plasma.systemtray"
+          "org.kde.plasma.digitalclock"
+        ];
+      }
+
+      # ===== Bottom dock =====
+      {
+        location = "bottom";
+        floating = true;
+        alignment = "center";
+
+        height = 48;
+        hiding = "dodgewindows";
+
+        widgets = [
+          { name = "org.kde.plasma.panelspacer"; }
+          {
+            name = "org.kde.plasma.icontasks";
+
+            config = {
+              launchers = [
+                "applications:org.kde.dolphin.desktop"
+                "applications:brave-browser.desktop"
+                "applications:rio.desktop"
+                "applications:dev.zed.Zed.desktop"
+              ];
+            };
+          }
+          { name = "org.kde.plasma.panelspacer"; }
+        ];
+      }
+    ];
   };
 
-  xdg.configFile."mimeapps.list".force = true;
-  xdg.mimeApps = {
-    enable = true;
-    defaultApplications = {
-      "text/plain" = "nvim.desktop";
-      "inode/directory" = "org.kde.dolphin.desktop";
-    };
-  };
+  xdg.configFile."autostart/crystal-dock.desktop".source =
+    "${pkgs.crystal-dock}/share/applications/crystal-dock.desktop";
+
   xdg.configFile."gtk-3.0/settings.ini".force = true;
   xdg.configFile."gtk-4.0/settings.ini".force = true;
   xdg.configFile."kdeglobals".force = true;
@@ -54,6 +96,8 @@ in
     Theme=MacTahoe
     Size=24
   '';
+
+  xdg.autostart.enable = true;
 
   home.pointerCursor = {
     package = mactahoe-cursors;

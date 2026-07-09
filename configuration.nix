@@ -2,7 +2,7 @@
 # your system.  Help is available in the configuration.nix(5) man page
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 
-{ config, pkgs, ... }:
+{ config, lib, pkgs, ... }:
 
 {
   imports =
@@ -36,6 +36,9 @@
 
   # Enable networking
   networking.networkmanager.enable = true;
+  networking.useDHCP = lib.mkForce true;
+  networking.interfaces.enp0s3.useDHCP = true;
+
   virtualisation.virtualbox.guest.enable = false;
 
   # Set your time zone.
@@ -117,9 +120,9 @@
   programs.firefox.enable = true;
 
   programs.neovim.enable = true;
-
-  programs.zsh  = {
-    enable = true;
+  
+  programs.zsh  = { 
+    enable = true; 
     interactiveShellInit = ''
     autoload -U colors && colors
 
@@ -218,11 +221,17 @@
   # List services that you want to enable:
 
   # Enable the OpenSSH daemon.
-  services.openssh.enable = true;
+  services.openssh = { 
+    enable = true;
+    settings = {
+      PasswordAuthentication = true;
+      PermitRootLogin = "no";
+    };
+  };
   programs.dconf.enable = true;
 
   # Open ports in the firewall.
-  # networking.firewall.allowedTCPPorts = [ ... ];
+  networking.firewall.allowedTCPPorts = [ 22 ];
   # networking.firewall.allowedUDPPorts = [ ... ];
   # Or disable the firewall altogether.
   # networking.firewall.enable = false;
@@ -234,7 +243,7 @@
   # Before changing this value read the documentation for this option
   # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
   system.stateVersion = "26.11"; # Did you read the comment?
-
+  
   system.autoUpgrade = {
     enable = true;
     allowReboot = false;
